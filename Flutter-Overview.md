@@ -86,7 +86,8 @@ This code is the final, most important step. It sets the local variables we ment
 Modify this folder if you want to edit things like classes, or backend utilities that can affect how things are processed or done in files in the widgets folder. (permission_utils.dart, is not important by the way).
 
 ### Important code
-`class WebVttCue {
+```
+class WebVttCue {
   final Duration start;
   final Duration end;
   final String text;
@@ -123,7 +124,8 @@ Duration _parseTime(String time) {
     seconds: int.parse(secondsParts[0]),
     milliseconds: int.parse(secondsParts[1]),
   );
-}`
+}
+```
 
 This code specifies parameters to be used for subtitle parsing in WebVTT (hours, minutes, seconds, and milliseconds for subtitle timing), that will be used by video_player_widget.dart as classes (OOP/Object Oriented Programming) to then handle subtitles and show them in a widget that does not currently display in fullscreen, that contains the text for the subtitles.
 
@@ -131,7 +133,8 @@ This code specifies parameters to be used for subtitle parsing in WebVTT (hours,
 Modify this folder if you want to edit the main aspect of the project, for example, how the video player handles the passed inputs as global variables, how the video player handles subtitles, etc, etc.
 
 ### Important code
-`class VideoPlayerWidget extends StatefulWidget {
+```
+class VideoPlayerWidget extends StatefulWidget {
   final String videoUrl;
   final String filePath;
   final String subtitleUrl;
@@ -147,11 +150,13 @@ Modify this folder if you want to edit the main aspect of the project, for examp
 
   @override
   _VideoPlayerWidgetState createState() => _VideoPlayerWidgetState();
-}`
+}
+```
 
 This code gets the global variables and converts them to local variables that can be modified without affecting major changes, and specifies required parameters, which if not fullfilled, will return an error in the console.
 
-`class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
+```
+class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   late VideoPlayerController _videoPlayerController;
   late ChewieController _chewieController;
   late List<WebVttCue> _subtitles;
@@ -214,11 +219,12 @@ void _initializeChewieController() {
       showControlsOnInitialize: true, // Show controls on initialization
     );
   }
-`
+```
 
 This code basically initializes core tools, like the video player and the subtitle handling, and also loads the subtitles from the parameter passed in for the subtitles, and specifies some other booleans that will be used later, for example the playback speed, used for the custom dialog to control the playback speed that does not break outside of fullscreen like chewie's dialog does.
 
-`@override
+```
+@override
   void dispose() {
     KeepScreenOn.turnOff();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: SystemUiOverlay.values);
@@ -306,7 +312,7 @@ This code basically initializes core tools, like the video player and the subtit
       });
     });
   }
-`
+```
 
 This code specifies some functions (e.g, changePlaybackSpeed, and updateCurrentSubtitle), and also handles when the video is paused, removing event listeners for subtitles, *and* disabling the wakelock created by the keep_screen_on package to keep the screen on when the video is playing.
 
