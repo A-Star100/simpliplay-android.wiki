@@ -399,6 +399,9 @@ void _showPlaybackSpeedDialog() {
 
 And this just specifies the custom playback speed button, where it's placed, and the dialog that appears when it's clicked, along with the GestureDetector showing and hiding it on tap (which as of now only works if tapped in the center when the play/pause button isn't visible and video is still loading).
 
+## Compiling your app
+Depending on what IDE you used, there are many ways to go about this. But in every IDE, you should see a build option (in Mac, on the top left, *Build*) (in Windows, probably a right-click and then *Build*).
+
 
 
 
