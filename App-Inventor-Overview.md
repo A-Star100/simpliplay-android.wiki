@@ -39,9 +39,8 @@ You should see a menu. Click on *Build*.
 <img width="440" alt="Screenshot 2025-01-10 at 4 52 42 PM" src="https://github.com/user-attachments/assets/c24911dc-01de-4057-ab15-5c3c738e4d1c" />
 
 Click on *Android App (.apk)* if you're not uploading your app to Google Play. Apps compiled this way require the user to enable *Unknown Apps* on their device unless you choose to upload your APK to Google Play. The process of doing this is different depending on your Android manafacturer (it is different on Samsung, Xiaomi, Google, etc).
-______________________________________________________________________________________________________________________________________________
-**PLEASE note that it is *heavily* recommended to compile your app as an AAB instead if uploading to Google Play. The app will be smaller to download and will also have better performance**.
-______________________________________________________________________________________________________________________________________________
+> [!WARNING]
+> **PLEASE** note that it is *heavily* recommended to compile your app as an AAB instead if uploading to Google Play. The app will be smaller to download and will also have better performance.
 
 Click on *Android App Bundle (.aab)* if you're uploading your app to Google Play. 
 
