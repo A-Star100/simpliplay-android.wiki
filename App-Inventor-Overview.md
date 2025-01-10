@@ -1,0 +1,27 @@
+# App Inventor
+Once you've opened [App Inventor](https://ai2.appinventor.mit.edu), and imported the latest release of the app's source code (decompiled-releases > aia > exoplayer[release #].aia), you'll land in the first screen of the project, which contains almost 1000 blocks as of Friday, January 10th, 2025. It might seem daunting, but here's an overview.
+
+## Adding media items (ExoPlayer)
+<img width="510" alt="Screenshot 2025-01-10 at 4 04 16 PM" src="https://github.com/user-attachments/assets/d734ac6b-0a8e-4046-b56f-6c498c22a5a3" />
+Use the ExoPlayerCore1.AddMediaItem block to add media items. They can be videos, or playlists. The select item in list block is used for playlist handling to add each URL as a separate media item. ExoPlayer takes note of this and allows for choosing a video to play in the playlist.
+
+## Playlist creation (playlist screen)
+<img width="514" alt="Screenshot 2025-01-10 at 4 07 51 PM" src="https://github.com/user-attachments/assets/240c8391-0f22-4e8c-9d49-b40c4922bfd6" />
+This code checks if a playlist already exists in the TinyDB database with the same name, or else uses the TinyDB database to add the contents of 7 textboxes (URLs) into a list (playlist, which is saved by TinyDB so it can be retrieved later. TinyDB is used in many apps, for example in video games, TinyDB is used to store offline save data, specifying how many characters you have unlocked, how many levels you have progressed through, etc, etc. The TinyDB components all share the same namespace so data from the playlist screen can transfer to the main screen, as they are using the same database.
+
+## Playlist retrieval (to edit in playlist screen)
+<img width="514" alt="Screenshot 2025-01-10 at 4 10 59 PM" src="https://github.com/user-attachments/assets/7a301130-2280-46df-a2db-405d887a7521" />
+This code checks if the playlist already exists, if so, loads all the data in the playlist and sets each TextBox's text to a playlist item (URL 1 goes into TextBox1, and so on). The save playlist button is replaced with an identical copy that when clicked, overwrites the old changes and replaces them with the new ones in the same tag in the TinyDB database, by storing the data in a local variable beforehand.
+
+## Loading playlist (to play in ExoPlayer in main screen)
+<img width="514" alt="Screenshot 2025-01-10 at 4 14 15 PM" src="https://github.com/user-attachments/assets/5f61452d-3771-4877-afe2-133042cb4cb2" />
+When the *Open Playlist* button is pressed, this code asks for a text input of a playlist to load. Then it sets the input to a global variable (*playlistName*) for reuse of the playlist's name in the future to load in ExoPlayer, and then checks the input against a random string. If the inputted name links to a tag in TinyDB that does not equal to that random string, it sets a variable called *usePlaylist* to one, which means that ExoPlayer can load the playlist and uses the *playlistName* variable to load it from a TinyDB tag.
+
+
+## Player selection
+<img width="316" alt="Screenshot 2025-01-10 at 4 00 41 PM" src="https://github.com/user-attachments/assets/2b8c363d-660a-4969-938c-4e03c83dd260" />
+The code above is a snippet of handling which player is selected and how to create a player. The Spinner1.Selection blocks (now Spinner1.SelectionIndex blocks in some other sections), are used to identify which player has been selected. The createExoPlayer function is a large function that handles ExoPlayer playlists, passing in media items to ExoPlayer (with or without subtitles), handles whether or not ExoPlayer uses the *simple* UI, and handling video/audio files as well.
+
+## Available Options
+<img width="510" alt="Screenshot 2025-01-10 at 4 06 10 PM" src="https://github.com/user-attachments/assets/001c3007-3e01-4b28-8010-1602ff69e937" />
+Available options are handled in this long series of if conditions. The visibility of available options is changed according to what is possible. For example, VideoView does not support URLs in App Inventor, so URL-related options are hidden when VideoView is selected.
