@@ -31,3 +31,17 @@ The code above is a snippet of handling which player is selected and how to crea
 <img width="510" alt="Screenshot 2025-01-10 at 4 06 10 PM" src="https://github.com/user-attachments/assets/001c3007-3e01-4b28-8010-1602ff69e937" />
 
 Available options are handled in this long series of if conditions. The visibility of available options is changed according to what is possible. For example, VideoView does not support URLs in App Inventor, so URL-related options are hidden when VideoView is selected.
+
+## Compiling your app
+Open the *exoplayer* project, and look on top.
+You should see a menu. Click on *Build*.
+
+<img width="440" alt="Screenshot 2025-01-10 at 4 52 42 PM" src="https://github.com/user-attachments/assets/c24911dc-01de-4057-ab15-5c3c738e4d1c" />
+
+Click on *Android App (.apk)* if you're not uploading your app to Google Play. Apps compiled this way require the user to enable *Unknown Apps* on their device unless you choose to upload your APK to Google Play. The process of doing this is different depending on your Android manafacturer (it is different on Samsung, Xiaomi, Google, etc).
+
+**PLEASE note that it is *heavily* recommended to compile your app as an AAB instead if uploading to Google Play. The app will be smaller to download and will also have better performance**.
+
+Click on *Android App Bundle (.aab)* if you're uploading your app to Google Play. AAB files can't be installed on a user's device, rather they are files that Google Play uses to generate optimized APK. Optimized APKs are much smaller than un-optimized APKs exported using the *Android App (.apk)* option. Un-optimized APKs are meant to work universally on every device, so they have to generalize performance, etc, to a certain degree that will work decently on all devices, not super-spectacular or anything, so as your app gets more complex, the more bloated your un-optimized APK will be. Optimized APKs don't generalize performance and instead hone them in to each phone manafacturers' strengths and weaknesses to get the best performance.
+
+
