@@ -44,12 +44,10 @@ Click on *Android App (.apk)* if you're not uploading your app to Google Play. A
 
 Click on *Android App Bundle (.aab)* if you're uploading your app to Google Play. 
 
-AAB files can't be installed on a user's device, rather they are files that Google Play uses to generate optimized APKs.
-
-Optimized APKs are much smaller than un-optimized APKs exported using the *Android App (.apk)* option. 
+AAB files can't be installed on a user's device, rather they are files that Google Play uses to generate optimized APKs. Optimized APKs are much smaller than un-optimized APKs exported using the *Android App (.apk)* option. 
 
 Un-optimized APKs are meant to work universally on every device, so they have to generalize performance, etc, to a certain degree that will work decently on all devices, not super-spectacular or anything, so as your app gets more complex, the more bloated your un-optimized APK will be. 
 
-Optimized APKs don't generalize performance and instead hone them in to each phone manafacturers' strengths and weaknesses to get the best performance.
+Optimized APKs don't generalize performance and instead hone them in to each phone manafacturers' strengths and weaknesses to get the best results.
 
 
