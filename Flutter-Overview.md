@@ -393,7 +393,7 @@ This code specifies some functions (e.g, changePlaybackSpeed, and updateCurrentS
       },
     );
   }
-}`
+}``
 
 And this just specifies the custom playback speed button, where it's placed, and the dialog that appears when it's clicked, along with the GestureDetector showing and hiding it on tap (which as of now only works if tapped in the center when the play/pause button isn't visible and video is still loading).
 
