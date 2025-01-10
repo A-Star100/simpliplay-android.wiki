@@ -310,90 +310,92 @@ This code basically initializes core tools, like the video player and the subtit
 
 This code specifies some functions (e.g, changePlaybackSpeed, and updateCurrentSubtitle), and also handles when the video is paused, removing event listeners for subtitles, *and* disabling the wakelock created by the keep_screen_on package to keep the screen on when the video is playing.
 
-`@override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: GestureDetector(
-        onTap: () {
-          setState(() {
-            _controlsVisible = !_controlsVisible; // Toggle controls visibility on tap
-          });
-          _applyImmersiveMode(); // Reapply immersive mode
-        },
-        child: Column(
-          children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  Container(
-                    color: Colors.black,
-                    child: Chewie(controller: _chewieController),
-                  ),
-                  if (_isLoading)
-                    Center(child: CircularProgressIndicator()),
-                  if (_currentSubtitle != null && _currentSubtitle!.isNotEmpty && !_isLoading)
-                    Positioned(
-                      bottom: 70,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        color: Colors.black.withOpacity(0.7),
-                        child: Text(
-                          _currentSubtitle!,
-                          style: TextStyle(fontSize: 19, color: Colors.white),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  // Custom playback speed control button
-                  Positioned(
-                    top: 20,
-                    right: 20,
-                    child: AnimatedOpacity(
-                      opacity: _controlsVisible ? 1.0 : 0.0,
-                      duration: Duration(milliseconds: 300), // Adjust duration for fade effect
-                      child: IconButton(
-                        icon: Icon(Icons.speed, color: Colors.white),
-                        onPressed: () {
-                          _showPlaybackSpeedDialog();
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // Show a dialog to select the playback speed
-  void _showPlaybackSpeedDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Select Playback Speed"),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0].map((speed) {
-              return ListTile(
-                title: Text("${speed}x"),
-                onTap: () {
-                  _changePlaybackSpeed(speed);
-                  Navigator.of(context).pop();
-                },
-              );
-            }).toList(),
-          ),
-        );
+```
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: GestureDetector(
+      onTap: () {
+        setState(() {
+          _controlsVisible = !_controlsVisible; // Toggle controls visibility on tap
+        });
+        _applyImmersiveMode(); // Reapply immersive mode
       },
-    );
-  }
-}``
+      child: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              children: [
+                Container(
+                  color: Colors.black,
+                  child: Chewie(controller: _chewieController),
+                ),
+                if (_isLoading)
+                  Center(child: CircularProgressIndicator()),
+                if (_currentSubtitle != null && _currentSubtitle!.isNotEmpty && !_isLoading)
+                  Positioned(
+                    bottom: 70,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      color: Colors.black.withOpacity(0.7),
+                      child: Text(
+                        _currentSubtitle!,
+                        style: TextStyle(fontSize: 19, color: Colors.white),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                // Custom playback speed control button
+                Positioned(
+                  top: 20,
+                  right: 20,
+                  child: AnimatedOpacity(
+                    opacity: _controlsVisible ? 1.0 : 0.0,
+                    duration: Duration(milliseconds: 300), // Adjust duration for fade effect
+                    child: IconButton(
+                      icon: Icon(Icons.speed, color: Colors.white),
+                      onPressed: () {
+                        _showPlaybackSpeedDialog();
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+// Show a dialog to select the playback speed
+void _showPlaybackSpeedDialog() {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text("Select Playback Speed"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0].map((speed) {
+            return ListTile(
+              title: Text("${speed}x"),
+              onTap: () {
+                _changePlaybackSpeed(speed);
+                Navigator.of(context).pop();
+              },
+            );
+          }).toList(),
+        ),
+      );
+    },
+  );
+}
+```
+
 
 And this just specifies the custom playback speed button, where it's placed, and the dialog that appears when it's clicked, along with the GestureDetector showing and hiding it on tap (which as of now only works if tapped in the center when the play/pause button isn't visible and video is still loading).
 
