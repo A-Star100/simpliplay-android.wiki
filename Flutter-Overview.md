@@ -413,7 +413,7 @@ Depending on what IDE you used, there are many ways to go about this. But in eve
 
 But the simplest way to go would be to `cd` into your project's directory and execute 
 
-`flutter build [app-format]`.
+`flutter build [app-format]`
 
 `[app-format]` can either be an APK or AAB file if you're distributing for Android. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab).
 
