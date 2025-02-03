@@ -408,6 +408,12 @@ And this just specifies the custom playback speed button, where it's placed, and
 ## Compiling your app
 Depending on what IDE you used, there are many ways to go about this. But in every IDE, you should see a build option (in Mac, on the top left, *Build*) (in Windows, probably a right-click and then *Build*).
 
+But the simplest way to go would be to `cd` into your project's directory and execute 
+
+`flutter build [app-format]`.
+
+[app-format] can either be an APK or AAB. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab)
+
 
 
 
