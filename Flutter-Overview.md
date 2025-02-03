@@ -1,5 +1,8 @@
 # Flutter
 Go to flutter-exoplayer > lib in the GitHub repository, and you will find all of the Dart source code. You will notice 3 folders inside.
+> [!WARNING]
+> This version (a.k.a, the **Neo**/**New** release) is known to not work well with platforms other than Android. Beware of this when you create a release.
+
 
 | Folder      | Description |
 | ----------- | ----------- |
@@ -412,7 +415,7 @@ But the simplest way to go would be to `cd` into your project's directory and ex
 
 `flutter build [app-format]`.
 
-[app-format] can either be an APK or AAB. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab)
+`[app-format]` can either be an APK or AAB file if you're distributing for Android. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab)
 
 
 
