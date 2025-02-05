@@ -1,7 +1,7 @@
 # Flutter
 Go to flutter-exoplayer > lib in the GitHub repository, and you will find all of the Dart source code. You will notice 3 folders inside.
 > [!WARNING]
-> This version (a.k.a, the **Neo**/**New** release) is known to not work well with platforms other than Android. Beware of this when you create a release.
+> This version (a.k.a, the **Neo**/**New** release) is known to not work well with platforms other than Android and the web. Beware of this when you create a release. **File picking is broken on the web**.
 
 
 | Folder      | Description |
