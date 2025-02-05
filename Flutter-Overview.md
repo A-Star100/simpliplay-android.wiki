@@ -14,16 +14,19 @@ Go to flutter-exoplayer > lib in the GitHub repository, and you will find all of
 Modify this folder if you want to edit pages, for example, a home page which contains links to places that the user can go, or a settings page to toggle some settings before the action begins.
 
 ### Important code
-`class _VideoScreenState extends State<VideoScreen> {
+```dart
+class _VideoScreenState extends State<VideoScreen> {
   String _videoUrl = '';
   String _filePath = '';
   String _subtitleUrl = ''; // Subtitle URL variable
   String _subtitleFilePath = ''; // Subtitle file path
-  bool _isDarkMode = false; // Add theme state here`...
+  bool _isDarkMode = false; // Add theme state here...
+```
 
 This code initializes important local variables (later converted to global variables and passed on), for example, the video URL variable and video file path variable, that are passed by video_screen.dart to video_player_widget.dart. Without defining these variables (and converting them to global ones later on), your video won't play in-app, as video_player_widget.dart expects these variables to be passed as inputs for the video player to use.
 
-`// Method to show video URL dialog
+```dart
+// Method to show video URL dialog
   Future<void> _showVideoURLDialog() async {
     final TextEditingController videoController = TextEditingController();
 
@@ -59,11 +62,13 @@ This code initializes important local variables (later converted to global varia
         );
       },
     );
-  }`
+  }
+```
 
 This code is primarily for video/subtitle URL dialogs rendered with Skia and following the Material 2 UI standard. *actions* are used as buttons to click in the dialog. *onPressed*, is exactly what it says. These dialogs are also important because they serve as inputs that are set to the variables.
 
-`// Method to pick video file
+```dart
+// Method to pick video file
   Future<void> _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(type: FileType.video);
 
@@ -73,15 +78,18 @@ This code is primarily for video/subtitle URL dialogs rendered with Skia and fol
         _videoUrl = '';
       });
     }
-  }`
+  }
+```
 
 This code simply uses the file_picker package to initialize a file picker that expects video files as an input.
 
-`: VideoPlayerWidget(
+```dart
+: VideoPlayerWidget(
             videoUrl: _videoUrl,
             filePath: _filePath,
             subtitleUrl: _subtitleUrl, // Pass subtitle URL to VideoPlayerWidget
-            subtitleFilePath: _subtitleFilePath, // Pass subtitle file path to VideoPlayerWidget`
+            subtitleFilePath: _subtitleFilePath, // Pass subtitle file path to VideoPlayerWidget
+```
 
 This code is the final, most important step. It sets the local variables we mentioned earlier to global variables that can be passed to video_player_widget.dart to be used as inputs for the video player (video_player and chewie), and the subtitle handler (native Flutter).
 
@@ -89,7 +97,7 @@ This code is the final, most important step. It sets the local variables we ment
 Modify this folder if you want to edit things like classes, or backend utilities that can affect how things are processed or done in files in the widgets folder. (permission_utils.dart, is not important by the way).
 
 ### Important code
-```
+```dart
 class WebVttCue {
   final Duration start;
   final Duration end;
@@ -136,7 +144,7 @@ This code specifies parameters to be used for subtitle parsing in WebVTT (hours,
 Modify this folder if you want to edit the main aspect of the project, for example, how the video player handles the passed inputs as global variables, how the video player handles subtitles, etc, etc.
 
 ### Important code
-```
+```dart
 class VideoPlayerWidget extends StatefulWidget {
   final String videoUrl;
   final String filePath;
@@ -158,7 +166,7 @@ class VideoPlayerWidget extends StatefulWidget {
 
 This code gets the global variables and converts them to local variables that can be modified without affecting major changes, and specifies required parameters, which if not fullfilled, will return an error in the console.
 
-```
+```dart
 class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   late VideoPlayerController _videoPlayerController;
   late ChewieController _chewieController;
@@ -226,7 +234,7 @@ void _initializeChewieController() {
 
 This code basically initializes core tools, like the video player and the subtitle handling, and also loads the subtitles from the parameter passed in for the subtitles, and specifies some other booleans that will be used later, for example the playback speed, used for the custom dialog to control the playback speed that does not break outside of fullscreen like chewie's dialog does.
 
-```
+```dart
 @override
   void dispose() {
     KeepScreenOn.turnOff();
@@ -319,7 +327,7 @@ This code basically initializes core tools, like the video player and the subtit
 
 This code specifies some functions (e.g, changePlaybackSpeed, and updateCurrentSubtitle), and also handles when the video is paused, removing event listeners for subtitles, *and* disabling the wakelock created by the keep_screen_on package to keep the screen on when the video is playing.
 
-```
+```dart
 @override
 Widget build(BuildContext context) {
   return Scaffold(
@@ -413,7 +421,9 @@ Depending on what IDE you used, there are many ways to go about this. But in eve
 
 But the simplest way to go would be to `cd` into your project's directory and execute 
 
-`flutter build [app-format]`
+```shell
+flutter build [app-format]
+`
 
 `[app-format]` can either be an APK or AAB file if you're distributing for Android. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab).
 
