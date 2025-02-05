@@ -423,7 +423,7 @@ But the simplest way to go would be to `cd` into your project's directory and ex
 
 ```shell
 flutter build [app-format]
-`
+```
 
 `[app-format]` can either be an APK or AAB file if you're distributing for Android. Learn more about the differences [here](https://stackoverflow.com/questions/52059339/difference-between-apk-apk-and-app-bundle-aab).
 
