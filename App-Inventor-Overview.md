@@ -1,5 +1,6 @@
 # App Inventor
 **Some of the code in this wiki is outdated. Check the latest source code (`.aia` file) for the latest code available**. 
+
 Once you've opened [App Inventor](https://ai2.appinventor.mit.edu), and imported the latest release of the app's source code (decompiled-releases > aia > exoplayer[release #].aia), you'll land in the first screen of the project, which contains almost 1000 blocks as of Friday, January 10th, 2025. It might seem daunting, but here's an overview.
 
 ## Adding media items (ExoPlayer)
