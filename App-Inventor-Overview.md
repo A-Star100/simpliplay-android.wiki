@@ -1,4 +1,5 @@
 # App Inventor
+**Some of the code in this wiki is outdated. Check the latest source code (`.aia` file) for the latest code available**. 
 Once you've opened [App Inventor](https://ai2.appinventor.mit.edu), and imported the latest release of the app's source code (decompiled-releases > aia > exoplayer[release #].aia), you'll land in the first screen of the project, which contains almost 1000 blocks as of Friday, January 10th, 2025. It might seem daunting, but here's an overview.
 
 ## Adding media items (ExoPlayer)
@@ -20,6 +21,8 @@ This code checks if the playlist already exists, if so, loads all the data in th
 <img width="514" alt="Screenshot 2025-01-10 at 4 14 15 PM" src="https://github.com/user-attachments/assets/5f61452d-3771-4877-afe2-133042cb4cb2" />
 
 When the *Open Playlist* button is pressed, this code asks for a text input of a playlist to load. Then it sets the input to a global variable (*playlistName*) for reuse of the playlist's name in the future to load in ExoPlayer, and then checks the input against a random string. If the inputted name links to a tag in TinyDB that does not equal to that random string, it sets a variable called *usePlaylist* to one, which means that ExoPlayer can load the playlist and uses the *playlistName* variable to load it from a TinyDB tag.
+
+In the latest version, this button shows a list of playlists that exist (in the "playlists" TinyDB tag) through a ListPicker. This is much more efficient and is also how the Edit Playlist and Remove Playlist buttons work as well since mid-3.x.
 
 
 ## Player selection
