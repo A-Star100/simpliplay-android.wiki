@@ -4,4 +4,6 @@ For one reason; App Inventor. It generates code, and while I can use decompilers
 ### Why isn't it on Google Play?
 Simply put, their verification process and the fact that the app has tiny bugs I'm too tired to fix. Trying to fix them will just lead to problems, as once you update once, you just can't stop updating. And that's bad for me.
 
+______
+
 Of course, I will have to go through the verification process (sadly) in March of 2026 so my app can still be sideloaded, and I'll have to pay the registration fee. I'll have no choice. If they don't allow me to publish to the Google Play Store upon paying the fee, I'm going to be pretty annoyed...
